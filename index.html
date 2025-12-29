@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Habit Tracker — Personal Delivery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1 class="title">Habit Tracker — Simple & Effective</h1>
+      <p class="subtitle">Pay ₹20 via UPI, then submit your details below. I will manually email the tracker to you.</p>
+
+      <div class="price-row">
+        <div class="price">Price: <strong>₹20</strong></div>
+        <div class="cta">
+          <button id="showPayment" class="btn primary">How to Pay</button>
+        </div>
+      </div>
+
+      <h2>Preview</h2>
+      <div class="previews">
+        <img src="preview.png" alt="January Tracker" class="preview" data-full="preview.png" />
+        <img src="preview2.png" alt="Quarterly Tracker" class="preview" data-full="preview2.png" />
+      </div>
+
+      <div id="paymentSection" class="payment hidden">
+        <h3>Step 1: Scan to Pay — ₹20</h3>
+        <div class="qr-wrap">
+          <img src="payment.png" alt="UPI QR Code" />
+        </div>
+        <button id="paidBtn" class="btn">I've paid, proceed to details</button>
+      </div>
+
+      <form id="infoForm" class="info hidden" action="https://formspree.io/f/xbdjzvzy" method="POST">
+        <h3>Step 2: Submit Your Details</h3>
+        <p class="muted">Enter your email and habit goals. I will verify your payment and send the file.</p>
+        
+        <label for="user-email">Your Email Address</label>
+        <input id="user-email" type="email" name="email" placeholder="you@example.com" required />
+
+        <label for="user-message">Habit Context / Goals</label>
+        <textarea id="user-message" name="message" rows="3" placeholder="E.g. I need this for my 2026 fitness goals..." required></textarea>
+
+        <input type="hidden" name="_subject" value="New Habit Tracker Order!">
+
+        <button type="submit" class="btn primary">Send Details to Seller</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-hint">Click anywhere to close</div>
+    <img id="modalImg" src="" alt="Full Preview" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
